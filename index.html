@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+    <title>Calculadora de Costos API</title>
+      <style>
+          body { font-family: Arial; padding: 20px; max-width: 600px; margin: auto; }
+              input, select { margin: 5px 0; padding: 5px; width: 100%; }
+                  .result { margin-top: 20px; font-weight: bold; font-size: 18px; }
+                    </style>
+                    </head>
+                    <body>
+
+                    <h2>Calculadora de Costos (S/)</h2>
+
+                    <label>Periodo:</label>
+                    <select id="periodo">
+                      <option value="dia">Por día</option>
+                        <option value="semana">Por semana</option>
+                          <option value="mes">Por mes</option>
+                          </select>
+
+                          <label>Compras:</label>
+                          <input type="number" id="compras" value="0">
+
+                          <label>Ventas:</label>
+                          <input type="number" id="ventas" value="0">
+
+                          <button onclick="calcular()">Calcular</button>
+
+                          <div class="result" id="resultado"></div>
+
+                          <script>
+                          function normalizar(periodo, valor) {
+                            if (periodo === "dia") return valor * 30;
+                              if (periodo === "semana") return valor * 4.33;
+                                return valor;
+                                }
+
+                                function calcular() {
+                                  const periodo = document.getElementById("periodo").value;
+                                    const compras = parseFloat(document.getElementById("compras").value) || 0;
+                                      const ventas = parseFloat(document.getElementById("ventas").value) || 0;
+
+                                        // Promedios fijos
+                                          const mov = 3;
+                                            const val = 1.5;
+
+                                              // Precios en céntimos
+                                                const precioMov = 0.5;
+                                                  const precioVal = 0.5;
+                                                    const precioTrans = 1.5;
+
+                                                      // Normalizar a mensual
+                                                        const comprasMes = normalizar(periodo, compras);
+                                                          const ventasMes = normalizar(periodo, ventas);
+
+                                                            // Costos en céntimos
+                                                              const costoCompras = comprasMes * mov * precioMov;
+                                                                const costoVentas = ventasMes * ((val * precioVal) + precioTrans);
+
+                                                                  const totalCentimos = costoCompras + costoVentas;
+
+                                                                    // Convertir a soles
+                                                                      const totalSoles = totalCentimos / 100;
+
+                                                                        document.getElementById("resultado").innerText =
+                                                                            `Costo mensual estimado: S/ ${totalSoles.toFixed(2)}`;
+                                                                            }
+                                                                            </script>
+
+                                                                            </body>
+                                                                            </html>
